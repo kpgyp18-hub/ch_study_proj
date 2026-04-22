@@ -1,0 +1,20 @@
+﻿version: '3.9'
+
+services:
+  backend:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ../backend:/app
+    command: sh -c "pip install fastapi uvicorn && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - '8000:8000'
+
+  ml-server:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ../ml-server:/app
+    command: sh -c "pip install fastapi uvicorn && uvicorn app.main:app --host 0.0.0.0 --port 8100"
+    ports:
+      - '8100:8100'
